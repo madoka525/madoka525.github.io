@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Madoka · 医药与法</title>
-<meta name="description" content="Madoka 的医药行业观察、合同实务笔记与 AI 工具实验。">
+<title>Madoka</title>
+<meta name="description" content="Madoka 的个人文章，写医药与法律、学习与尝试，也记录成长和日常生活。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20class%3D%22mark%22%20width%3D%2236%22%20height%3D%2232%22%20viewBox%3D%220%200%2036%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%232458ee%22%20d%3D%22M0%2028%2010%204h7L7%2028Zm10%200L20%204h7L17%2028Zm10%200%208.5-20.4L36%2028h-7l-1.2-3.7-1.6%203.7Z%22/%3E%3C/svg%3E">
 <script>try{if(localStorage.getItem('madoka-color')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <style>:root {
@@ -48,7 +48,6 @@ header{border-bottom:1px solid var(--line)}
 .brand{min-width:44px;font-size:23px;font-weight:700;letter-spacing:-1px;margin-right:auto;gap:8px}
 .mark{width:32px;height:30px;flex:none}
 .mark path{fill:var(--mark)}
-.brand span{color:var(--muted);font-size:15px;font-weight:500;letter-spacing:.02em;border-left:1px solid var(--line);padding-left:16px;margin-left:8px;line-height:18px}
 .rail a,.rail button,footer a,.section-head a,.post-head a,.back,.filters button,.plain,.toc button{min-height:44px}
 nav{gap:24px}
 nav a,.controls a,.controls button,.filters button{min-width:44px;justify-content:center}
@@ -68,7 +67,7 @@ h1 .phrase{display:inline-block;max-width:100%;vertical-align:top}
 .illustrated{grid-template-columns:1.08fr 1fr;gap:clamp(32px,5vw,68px)}
 .lead-text{min-width:0;max-width:690px}
 .byline,.kind{display:block;font-size:14px;line-height:1.5;color:var(--muted);font-weight:500}
-.byline{display:flex;align-items:center;gap:12px;font-weight:550;color:var(--blue)}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:550;color:var(--blue)}
 .sep{color:var(--dim);font-weight:400;opacity:.65}
 .lead h1{font-size:clamp(24px,3.23vw,41px);letter-spacing:-.035em;margin:16px 0}
 .lead p,.dek{font-size:17px;line-height:1.8;color:var(--muted);max-width:29em;text-wrap:pretty}
@@ -100,11 +99,20 @@ footer{justify-content:space-between;min-height:80px;border-top:1px solid var(--
 .index .entry{justify-content:space-between;padding:28px 0}
 .index .title{font-size:22px}
 .summary{display:block;font-size:15px;margin-top:8px;color:var(--muted)}
-#empty{margin-top:32px}
+#empty{margin-top:32px;color:var(--muted)}
+#empty .plain{margin-left:6px}
+.kind .topics{color:var(--blue);font-weight:550}
+.kind time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kind,.byline,.title,.summary,.post-tags a,h1{overflow-wrap:anywhere}
+.index .entry>span,.more .entry>span{min-width:0}
+.post-tags{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:24px}
+.post-tags a{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:15px}
+.post-tags a:is(:hover,:focus-visible){color:var(--blue)}
+.post-tags+.back{margin-top:12px}
 .plain{color:var(--blue)}
 .narrow,.reading{max-width:688px}
 .post{max-width:984px;display:grid;grid-template-columns:minmax(0,688px) 216px;gap:clamp(40px,6vw,80px);padding-top:40px}
-.post-head{gap:12px;margin-bottom:20px}
+.post-head{flex-wrap:wrap;row-gap:0;column-gap:12px;margin-bottom:20px}
 .post-head .arrow{transform:rotate(180deg)}
 .dek{margin-top:16px;max-width:none}
 .prose{font-size:18px;line-height:1.93;overflow-wrap:anywhere;margin-top:36px}
@@ -180,7 +188,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   main{max-width:560px;padding-bottom:48px}
   .rail{height:64px}
   .brand{font-size:20px;gap:6px;letter-spacing:-.9px}
-  .brand span,.controls::before,kbd{display:none}
+  .controls::before,kbd{display:none}
   .mark{width:26px;height:24px}
   .controls{margin-left:8px;margin-right:-10px;gap:0}
   nav{gap:4px}
@@ -217,8 +225,8 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   .entry{gap:14px}
 }
 @media(max-width:354px){
-  .brand{font-size:0;gap:0}
-  .mark{width:30px;height:28px}
+  .brand{font-size:18px;gap:0}
+  .mark{display:none}
   .lead h1{font-size:7.35vw}
   .post h1{font-size:7.65vw}
   .entry .plate{width:24%}
@@ -244,7 +252,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </svg>
 <a class="skip" href="#content">跳至正文</a>
 <header><div class="wrap rail">
-  <a class="brand" href="#home" aria-label="Madoka 首页"><svg class="mark" width="36" height="32" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#2458ee" d="M0 28 10 4h7L7 28Zm10 0L20 4h7L17 28Zm10 0 8.5-20.4L36 28h-7l-1.2-3.7-1.6 3.7Z"/></svg>Madoka<span>医药与法</span></a>
+  <a class="brand" href="#home" aria-label="Madoka 首页"><svg class="mark" width="36" height="32" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#2458ee" d="M0 28 10 4h7L7 28Zm10 0L20 4h7L17 28Zm10 0 8.5-20.4L36 28h-7l-1.2-3.7-1.6 3.7Z"/></svg>Madoka</a>
   <nav aria-label="网站导航">
     <a href="#archive">文章</a>
     <a href="#tools">工具</a>
@@ -315,7 +323,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
  <text x="451" y="66" font-family="ui-monospace,monospace" fill="var(--ink)" font-size="17" letter-spacing=".6">Q-017</text>
 </g>
 </svg>
-<div class="lead-text"><div class="byline">医药<span class="sep">/</span>模拟推演</div>
+<div class="lead-text"><div class="byline">专业<span class="sep">/</span>模拟推演</div>
 <h1 id="headline"><span class="phrase">临床试验更换服务商，</span><span class="phrase">未结的数据疑问交给谁？</span></h1><p>新团队看得见 Q-017，却没有权限跟进。文件签收了，工作就能接着做吗？</p>
 <span class="read">阅读全文 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
   <div class="lower">
@@ -335,7 +343,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   <path d="M-9 9h7" stroke-width="8" stroke="var(--paper)"/><circle cx="-5.5" cy="9" r="8" stroke-width="2.5" stroke="var(--plot)"/>
  </g>
 </svg>
-<span><span class="kind">合同</span><span class="title">把「验收合格后付款」放进日历</span></span></a><a class="entry" href="#inbox"><svg class="plate diff" viewBox="0 0 180 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<span><span class="kind">专业</span><span class="title">把「验收合格后付款」放进日历</span></span></a><a class="entry" href="#inbox"><svg class="plate diff" viewBox="0 0 180 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><pattern id="slashes" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)"><path stroke="var(--plot)" stroke-width="2.5" d="M2 0V5"/></pattern></defs>
 <rect width="180" height="116" fill="var(--mat)"/>
 <g transform="translate(12 0) skewX(-10)" stroke="var(--plot)" stroke-width="1.6">
@@ -343,7 +351,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
  <path d="M82 17H124L139 32V85H82Z" fill="var(--plot)"/><path d="M124 18V32H138M101 41H130M101 49H123M101 57H130M101 65H127M101 73H113" stroke="var(--paper)"/>
  <path d="M82 32H93V85H82Z" fill="var(--paper)"/><path d="M82 32H93V85H82Z" fill="url(#slashes)"/>
 </g></svg>
-<span><span class="kind">AI 工具</span><span class="title">用 AI 比对三版附件，能少翻几次微信？</span></span></a></div>
+<span><span class="kind">探索</span><span class="title">用 AI 比对三版附件，能少翻几次微信？</span></span></a></div>
     </section>
     <section class="toolbox">
       <div class="section-head"><h2>项目交接清单</h2><a href="#tools">打开工具 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
@@ -353,10 +361,10 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </section>
 <section id="archive" class="view sub index" data-title="文章">
   <h1>全部文章</h1>
-  <div class="search-bar"><label for="query"><svg aria-hidden="true" class="icon"><use href="#search"/></svg><span class="sr">搜索文章</span></label><input id="query" type="search" placeholder="搜索标题或正文" autocomplete="off" enterkeyhint="search"></div>
-  <div class="filters" role="group" aria-label="按主题筛选"><button type="button" aria-pressed="true" data-tag="">全部</button><button type="button" aria-pressed="false" data-tag="医药">医药</button><button type="button" aria-pressed="false" data-tag="合同">合同</button><button type="button" aria-pressed="false" data-tag="AI 工具">AI 工具</button></div>
-  <div id="results" class="rows"><a class="entry" href="#handover" data-tag="医药"><span><span class="kind">医药</span><span class="title">临床试验更换服务商，未结的数据疑问交给谁？</span><span class="summary">模拟推演 · 从一条悬而未决的记录，看一份交接清单到底要写到多细。</span></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a class="entry" href="#acceptance" data-tag="合同"><span><span class="kind">合同</span><span class="title">把「验收合格后付款」放进日历</span><span class="summary">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</span></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a class="entry" href="#inbox" data-tag="AI 工具"><span><span class="kind">AI 工具</span><span class="title">用 AI 比对三版附件，能少翻几次微信？</span><span class="summary">工作笔记 · 当一份改过三次的附件又回到聊天里，先给它留下来路。</span></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-  <p id="empty" hidden>没有找到相关文章。<button class="plain" id="clear" type="button">清除筛选</button></p>
+  <div class="search-bar"><label for="query"><svg aria-hidden="true" class="icon"><use href="#search"/></svg><span class="sr">搜索文章</span></label><input id="query" type="search" placeholder="搜索标题、正文或标签" autocomplete="off" enterkeyhint="search"></div>
+  <div class="filters" role="group" aria-label="按主题筛选"><button type="button" aria-pressed="true" data-topic="">全部</button><button type="button" aria-pressed="false" data-topic="专业">专业</button><button type="button" aria-pressed="false" data-topic="探索">探索</button><button type="button" aria-pressed="false" data-topic="成长">成长</button><button type="button" aria-pressed="false" data-topic="随笔">随笔</button></div>
+  <div id="results" class="rows"><a class="entry" href="#handover" data-topics="专业" data-labels="[&quot;医药&quot;, &quot;临床试验&quot;, &quot;项目交接&quot;]"><span><span class="kind"><span class="topics">专业</span>　<time datetime="2026-12-27">2026.12.27</time></span><span class="title">临床试验更换服务商，未结的数据疑问交给谁？</span><span class="summary">模拟推演 · 从一条悬而未决的记录，看一份交接清单到底要写到多细。</span></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a class="entry" href="#acceptance" data-topics="专业" data-labels="[&quot;合同&quot;, &quot;验收&quot;, &quot;付款&quot;]"><span><span class="kind"><span class="topics">专业</span>　<time datetime="2026-12-27">2026.12.27</time></span><span class="title">把「验收合格后付款」放进日历</span><span class="summary">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</span></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a class="entry" href="#inbox" data-topics="探索" data-labels="[&quot;AI&quot;, &quot;文件管理&quot;, &quot;版本比对&quot;]"><span><span class="kind"><span class="topics">探索</span>　<time datetime="2026-12-27">2026.12.27</time></span><span class="title">用 AI 比对三版附件，能少翻几次微信？</span><span class="summary">工作笔记 · 当一份改过三次的附件又回到聊天里，先给它留下来路。</span></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  <p id="empty" hidden><span id="reason"></span> <button class="plain" id="clear" type="button">查看全部</button></p>
   <span class="sr" aria-live="polite" id="notice"></span>
 </section>
 <section id="tools" class="view sub narrow" data-title="项目交接清单">
@@ -387,16 +395,17 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </section>
 <section id="about" class="view sub narrow" data-title="关于">
   <h1>关于 Madoka</h1>
-  <div class="prose"><p>我是 Madoka，一名有药学背景的律师。这里写我在医药、法律和技术之间遇到的具体问题。</p>
+  <div class="prose"><p>我是 Madoka，一名有药学背景的律师。我在这里写工作中反复琢磨的问题，也记录自己的选择和生活里的小事。</p>
 <p>回头看一份有争议的合同，我常常会停在几个很普通的词上。比如「完成」指把文件发出去，还是对方已经能拿它继续工作？「确认」又是谁在什么场合说了哪句话？</p>
 <p>带着这些问题读临床研究资料，项目里的分工、交接和合作就有了具体的样子。我也会用虚构的材料试验 AI 工具，记下哪些步骤可以交给程序，哪些判断需要自己做。</p>
+<p>有些文章写得长，有些可能只是几句话。过一段时间再回来读，我也想看看，哪些想法变了，哪些还在。</p>
 <h2 id="about-关于这些文章">关于这些文章</h2>
 <p>这里收录个人笔记和模拟练习。文中的虚构情境不代表实际经办项目，示例条款也需要结合具体交易重新判断。交接清单仅供核对工作步骤，不收集项目资料。</p>
 </div>
   <a class="back" href="#archive">浏览全部文章 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
 </section>
 <article class="view post sub" id="handover" data-title="临床试验更换服务商，未结的数据疑问交给谁？">
-<div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>医药</div>
+<div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>专业</div>
 <h1><span class="phrase">临床试验更换服务商，</span><span class="phrase">未结的数据疑问交给谁？</span></h1><p class="dek">模拟推演 · 从一条悬而未决的记录，看一份交接清单到底要写到多细。</p><div class="prose"><p>周五下午五点，旧服务商发来一封邮件，说数据已经全部交付。附件里有一张表，其中一行写着「第 12 次访视，检查日期待确认」。周一，接手的人能登录系统，也能看到这一行，却发现自己没有跟进这条疑问的权限。</p>
 <p>这是一个虚构的交接场景。把它写进合同练习，是为了看清「数据已移交」这句话遗漏了什么。</p>
 <h2 id="handover-让接手的人试着做下一步">让接手的人试着做下一步</h2>
@@ -415,10 +424,10 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 <h2 id="handover-最后换一个人再试">最后换一个人再试</h2>
 <p>把交接清单交给一个没有参加过交接会、但已获得授权的同事。请他回答一个问题，明天上午先找谁做什么？如果他还得把大家拉回会议室，清单就还缺一句话。</p>
 <p>以上仅演示交接核对方法。实际分工取决于项目文件、授权和约定，示例不涉及真实受试者或客户资料。</p>
-</div><a class="back" href="#tools">打开项目交接清单 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div><div class="post-tags"><a href="#archive" data-label="医药">#医药</a><a href="#archive" data-label="临床试验">#临床试验</a><a href="#archive" data-label="项目交接">#项目交接</a></div><a class="back" href="#tools">打开项目交接清单 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div><aside class="toc"><div><h2>本文目录</h2><button type="button" data-section="handover-让接手的人试着做下一步">让接手的人试着做下一步</button><button type="button" data-section="handover-交接单里我会这样写">交接单里，我会这样写</button><button type="button" data-section="handover-最后换一个人再试">最后换一个人再试</button></div></aside></article>
 <article class="view post sub" id="acceptance" data-title="把「验收合格后付款」放进日历">
-<div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>合同</div>
+<div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>专业</div>
 <h1><span class="phrase">把「验收合格后付款」</span><span class="phrase">放进日历</span></h1><p class="dek">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</p><div class="prose"><p>一份虚构的服务合同里写着「验收合格后十日内支付尾款」。读起来很顺。现在给它配一张日历。</p>
 <table>
 <thead>
@@ -453,10 +462,10 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </blockquote>
 <p>再试两个例外。如果验收人长期不回复，谁负责催办和升级？如果一次交付三份报告，只通过两份，付款金额怎么拆？</p>
 <p>这段示例只在演示如何约定起算事件。实际合同还需要核对授权、异议、整改、发票和分项计价安排。上面的假设不足以判断现实争议中哪一天已经构成验收。</p>
-</div>
+</div><div class="post-tags"><a href="#archive" data-label="合同">#合同</a><a href="#archive" data-label="验收">#验收</a><a href="#archive" data-label="付款">#付款</a></div>
 </div><aside class="toc"><div><h2>本文目录</h2><button type="button" data-section="acceptance-先问业务部门一个小问题">先问业务部门一个小问题</button><button type="button" data-section="acceptance-在起草桌上试一次">在起草桌上试一次</button></div></aside></article>
 <article class="view post sub" id="inbox" data-title="用 AI 比对三版附件，能少翻几次微信？">
-<div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>AI 工具</div>
+<div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>探索</div>
 <h1><span class="phrase">用 AI 比对三版附件，</span><span class="phrase">能少翻几次微信？</span></h1><p class="dek">工作笔记 · 当一份改过三次的附件又回到聊天里，先给它留下来路。</p><div class="prose"><p>项目有自己的文件夹，材料却经常从微信里陆续冒出来。第一次是草稿，第二次叫「最终版」，第三次只补了一句「数字按这个」。到要用的时候，文件搜到了，第三句话却要从头找。</p>
 <p>我想先解决一个小问题。过一星期，打开文件夹，能不能说清手上这份东西为什么值得用？</p>
 <h2 id="inbox-给附件留一行字">给附件留一行字</h2>
@@ -470,7 +479,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 <p>测试时，故意把「最终版」放在较早的一天，再给最新版换一个不显眼的名字。只要工具还会凭文件名决定谁取代谁，就保留人工确认这一步。</p>
 <h2 id="inbox-判断它有没有用">判断它有没有用</h2>
 <p>下次找文件时，记录下自己为了核实版本回到聊天窗口的次数。少翻一次，而且仍能找到原话和原件，这个小改动就有了价值。</p>
-</div>
+</div><div class="post-tags"><a href="#archive" data-label="AI">#AI</a><a href="#archive" data-label="文件管理">#文件管理</a><a href="#archive" data-label="版本比对">#版本比对</a></div>
 </div><aside class="toc"><div><h2>本文目录</h2><button type="button" data-section="inbox-给附件留一行字">给附件留一行字</button><button type="button" data-section="inbox-哪一步可以交给-ai">哪一步可以交给 AI</button><button type="button" data-section="inbox-判断它有没有用">判断它有没有用</button></div></aside></article>
 </main>
 <footer class="wrap"><span>© Madoka</span><a href="#home">回到首页</a></footer>
@@ -484,7 +493,10 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   const filters = Array.from(document.querySelectorAll('.filters button'));
   const rows = Array.from($('results').querySelectorAll('.entry')).map(link => {
     const article = $(link.hash.slice(1));
-    return {link, term:(link.textContent + article.querySelector('.prose').textContent).toLocaleLowerCase()};
+    const topics = link.dataset.topics.split(' ').filter(Boolean);
+    const tags = JSON.parse(link.dataset.labels).map(s => s.toLocaleLowerCase());
+    const term = [link.textContent, article.querySelector('.prose').textContent, ...tags].join(' ').toLocaleLowerCase();
+    return {link, topics, tags, term};
   });
   const root = document.documentElement;
   const theme = $('theme');
@@ -501,17 +513,26 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   });
   let topic = '';
   function filter() {
-    const query = search.value.toLocaleLowerCase().trim().split(/\s+/);
+    const value = search.value.trim().toLocaleLowerCase();
+    const query = value.split(/\s+/);
     let count = 0;
-    for (const {link,term} of rows) {
-      link.hidden = (topic !== '' && link.dataset.tag !== topic) || !query.every(q => term.includes(q));
+    for (const {link,topics,tags,term} of rows) {
+      const matched = value.startsWith('#') && value.length > 1
+        ? tags.includes(value.slice(1)) : query.every(q => term.includes(q));
+      link.hidden = (topic !== '' && !topics.includes(topic)) || !matched;
       if (!link.hidden) count++;
     }
     $('empty').hidden = count > 0;
+    if (!count) {
+      $('reason').textContent = value ? '没有找到相关文章。' :
+        (topic ? '「' + topic + '」下还没有文章。' : '暂时没有文章。');
+      $('clear').textContent = value ? '清除筛选' : '查看全部';
+      $('clear').hidden = !rows.length;
+    }
     $('notice').textContent = '共 ' + count + ' 篇';
-    filters.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.tag === topic)));
+    filters.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.topic === topic)));
   }
-  filters.forEach(b => b.addEventListener('click', () => { topic = b.dataset.tag; filter(); }));
+  filters.forEach(b => b.addEventListener('click', () => { topic = b.dataset.topic; filter(); }));
   search.addEventListener('input', filter);
   function clearFilters() { search.value = ''; topic = ''; filter(); }
   $('clear').addEventListener('click', () => { clearFilters(); search.focus(); });
@@ -567,7 +588,17 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
       heading.scrollIntoView({block:'start'});
     });
   }
-  $('home').querySelector('[href="#archive"]').addEventListener('click',clearFilters);
+  for (const link of document.querySelectorAll('[data-label]')) {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      topic = '';
+      search.value = '#' + link.dataset.label;
+      filter();
+    });
+  }
+  for (const link of document.querySelectorAll('.post-head a, #about .back, #home .section-head a[href="#archive"]')) {
+    link.addEventListener('click',clearFilters);
+  }
   filter(); show(true);
 
   const boxes = Array.from($('checklist').querySelectorAll('input[type=checkbox]'));
