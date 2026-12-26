@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fcfaf6">
+<meta name="application-name" content="医药与法"><meta name="theme-color" content="#fcfaf6">
 <title>医药与法 · Madoka 的专业札记</title>
 <meta name="description" content="Madoka 的医药行业观察、合同实务笔记与 AI 工具实验。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23881d27' rx='5'/%3E%3Ctext x='20' y='30' fill='white' font-family='serif' text-anchor='middle' font-size='28'%3E%E7%AC%BA%3C/text%3E%3C/svg%3E">
 <style>:root{
   --sheet:#fcfaf6; --ink:#211f1b; --grey:#66625b; --line:#d9d4ca; --red:#8a2028;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--hit:44px;
   --book:"Iowan Old Style","Baskerville","Times New Roman","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   font:17px/1.7 var(--sans);color:var(--ink);background:var(--sheet);text-rendering:optimizeLegibility;
@@ -27,101 +28,109 @@ main:focus{outline:none}
 .rail,.brand,nav,.section-head,.entry,footer,.actions,.status,.filters,.search-bar{display:flex;align-items:center}
 .rail,.section-head,footer,.status{justify-content:space-between}
 .rail{height:80px;border-bottom:1px solid #aea99f}
-.brand{font:normal 28px/1.15 var(--book);letter-spacing:-.45px;gap:13px}
-.seal{display:grid;place-items:center;width:33px;height:33px;background:var(--red);color:#fffaf2;border-radius:5px;font:500 25px/1 var(--book)}
-nav{gap:clamp(24px,3.1vw,48px);font-size:16px}
-nav a{padding-block:10px;letter-spacing:.075em}
-.find{display:grid;place-items:center;min-width:30px}
-.hero{display:grid;align-items:center;grid-template-columns:47% 53%;padding:clamp(40px,4vw,68px) 0 clamp(32px,3.1vw,54px);border-bottom:2px solid var(--ink)}
+.brand{font:normal 28px/1.15 var(--book);letter-spacing:-.45px;gap:var(--s3)}
+.seal{display:grid;place-items:center;width:32px;height:32px;background:var(--red);color:#fffaf2;border-radius:4px;font:500 25px/1 var(--book)}
+nav{gap:clamp(12px,2vw,32px);font-size:16px;margin-right:-8px}
+nav a,.filters button{display:grid;place-items:center;min-width:var(--hit);min-height:var(--hit);position:relative}
+nav a{letter-spacing:.055em}
+nav [aria-current]::after{content:"";height:2px;position:absolute;bottom:0;width:16px;background:var(--red)}
+.brand,.section-head a,.plain,footer a,.post-head a{display:inline-flex;align-items:center;min-height:var(--hit)}
+.read,.back{position:relative}
+.read::before,.back::before{content:"";position:absolute;inset:-8px 0}
+.find svg{display:block}
+h1,h2,.entry .title{text-wrap:balance;line-break:strict;overflow-wrap:anywhere}
+.hero{display:grid;align-items:center;grid-template-columns:47% 53%;padding:48px 0 40px;border-bottom:2px solid var(--ink)}
 h1,h2,h3,legend{font-family:var(--book);font-weight:650;line-height:1.35}
-.intro h1{font-size:clamp(68px,6.85vw,102px);letter-spacing:.07em;line-height:1.1;margin:0 0 clamp(21px,2.35vw,36px) -.03em}
+.intro h1{font-size:clamp(68px,6.85vw,102px);letter-spacing:.07em;line-height:1.1;margin:0 0 var(--s8) -.03em}
 .intro p{font:500 clamp(18px,1.63vw,25px)/1.85 var(--book);letter-spacing:.025em}
-.read,.back{color:var(--red);display:inline-flex;align-items:center;gap:13px;border-bottom:1px solid currentColor;padding-bottom:2px}
-.read{margin-top:clamp(18px,2.05vw,32px);font-size:clamp(16px,1.25vw,20px);font-weight:500;letter-spacing:.06em}
+.read,.back{color:var(--red);display:inline-flex;align-items:center;gap:var(--s3);border-bottom:1px solid currentColor;padding-bottom:2px}
+.read{margin-top:var(--s6);font-size:clamp(16px,1.25vw,20px);font-weight:500;letter-spacing:.06em}
 .read span,.arrow{font:normal 25px/1.1 var(--book);transition:transform .25s ease}
 .read:hover span,.entry:hover .arrow{transform:translateX(5px)}
 figure{position:relative;margin:0 -1% 0 4%}
 figure img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 figcaption{position:absolute;bottom:2%;right:3%;font:italic 16px/1 var(--book);letter-spacing:.04em;color:#52453c}
-.section-head{padding:26px 0 19px}
+.section-head{padding:var(--s5) 0 var(--s4)}
 h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:.04em}
 .section-head a{font-size:15px;color:var(--red);padding:.25rem 0}
 .section-head a span{font:normal 21px var(--book);margin-left:4px}
 .rows{border-top:1px solid var(--line)}
-.entry{gap:16px;min-height:86px;border-bottom:1px solid var(--line);padding:19px 6px 19px 2px;transition:color .2s}
+.entry{gap:16px;min-height:84px;border-bottom:1px solid var(--line);padding:var(--s5) var(--s1) var(--s5) 0;transition:color .2s}
 .entry .kind{width:12%;flex:none;font:normal 16px var(--sans);color:var(--grey);letter-spacing:.065em}
 .entry .title{font:600 clamp(20px,1.7vw,26px)/1.55 var(--book);letter-spacing:.02em}
 .arrow{margin-left:auto;color:var(--red)}
 footer{font:15px var(--book);color:var(--grey);padding:32px 0 40px;margin-top:40px}
 footer a{font:14px var(--sans)}
-.sub{padding:clamp(42px,5vw,76px) 0 25px;min-height:66vh}
-.narrow{max-width:740px;margin:auto}
-.folio{font:italic 20px var(--book);margin-bottom:14px;color:var(--red)}
+.sub{padding:56px 0 var(--s6);min-height:66vh}
+.narrow{max-width:720px;margin:auto}
+
 .sub h1{font-size:clamp(34px,4vw,56px);letter-spacing:.035em}
-.sub .dek{margin:20px 0 34px;font-size:17px;color:var(--grey);line-height:1.85}
-.search-bar{margin:24px 0;border-bottom:1px solid var(--ink);gap:26px}
+.sub .dek{margin:var(--s4) 0 var(--s6);font-size:17px;color:var(--grey);line-height:1.85}
+.search-bar{margin:24px 0;border-bottom:1px solid var(--ink);gap:var(--s6)}
 .search-bar label{font-weight:500;color:var(--red)}
-.search-bar input{min-width:0;flex:1;padding:12px 5px;outline-offset:0}
-.filters{gap:clamp(22px,3vw,40px);margin:22px 0;flex-wrap:wrap}
-.filters button{font-size:16px;color:var(--grey);border-bottom:2px solid transparent;padding:3px 0}
+.search-bar input{min-width:0;flex:1;padding:var(--s3) var(--s1);outline-offset:0}
+.filters{gap:var(--s6);margin:var(--s4) 0 var(--s5) -6px;flex-wrap:wrap}
+.filters button{font-size:16px;color:var(--grey);border-bottom:2px solid transparent;padding:var(--s1) 0}
 .filters button[aria-pressed=true]{color:var(--red);border-color:currentColor}
 #empty{padding:48px 0}
 .plain{color:var(--red);text-decoration:underline;text-underline-offset:5px}
-.prose{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font:normal 18px/1.95 var(--sans);overflow-wrap:anywhere;letter-spacing:.02em}
-.prose p{margin-bottom:1.1em}
+.prose{margin-top:var(--s8);padding-top:0;font:normal 18px/1.95 var(--sans);overflow-wrap:anywhere;letter-spacing:.02em}
+.prose p{margin-bottom:var(--s5);text-wrap:pretty}
 .prose h2{margin:1.7em 0 .6em;font-size:1.45em}
 .prose h3{margin:1.5em 0 .6em;font-size:1.18em}
-.prose li{margin:10px 0}
+.prose li{margin:var(--s3) 0}
 .prose ul,.prose ol{padding-left:1.35em}
 .prose a{color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .prose blockquote{margin:1.5em 0;padding:.5em 1.25em;border-left:2px solid var(--red);color:#554b40;font:500 1.04em/1.9 var(--book)}
 .prose blockquote p:last-child{margin:0}
 .prose table{border-collapse:collapse;font-size:.93em;width:100%;margin:1.3em 0}
-.prose th,.prose td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.prose th,.prose td{padding:var(--s3);border-bottom:1px solid var(--line)}
 .prose th{border-top:1px solid currentColor;color:var(--red)}
 .prose td:first-child{min-width:7em}
 .prose img{max-width:100%}
 .prose pre{overflow:auto}
 .back{font-size:16px;margin-top:32px}
-.post-head{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--red);margin-bottom:21px}
-.post h1{font-size:clamp(30px,3.15vw,47px);line-height:1.45;text-wrap:pretty}
-.status{font-size:16px;padding:16px 0;border-block:1px solid var(--line);gap:18px}
-progress{accent-color:var(--red);flex:1;max-width:52%;height:7px}
+.post-head{display:flex;align-items:center;gap:var(--s3);font-size:15px;color:var(--red);margin-bottom:var(--s3)}
+.post h1{font-size:clamp(30px,3.15vw,47px);line-height:1.45;text-wrap:balance}
+.status{font-size:16px;padding:var(--s3) 0;border-bottom:1px solid var(--line);gap:var(--s4)}
+progress{accent-color:var(--red);flex:1;max-width:52%;height:8px}
 fieldset{margin:32px 0;padding:0;border:0;min-width:0}
-legend{font-size:23px;margin-bottom:9px;padding:0}
-fieldset label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:10px 0}
-input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none;margin:5px 0 0}
-.actions{gap:30px}
-.primary{padding:10px 23px;background:var(--red);color:var(--sheet);border-radius:3px}
+legend{font-size:23px;margin-bottom:var(--s2);padding:0}
+fieldset label{display:flex;gap:var(--s3);align-items:flex-start;cursor:pointer;padding:var(--s3) 0;min-height:var(--hit)}
+input[type=checkbox]{accent-color:var(--red);width:20px;height:20px;flex:none;margin:4px 0 0}
+.actions{gap:var(--s6)}.actions .plain{min-width:var(--hit);justify-content:center}
+.primary{padding:var(--s3) var(--s6);background:var(--red);color:var(--sheet);border-radius:4px}
 .primary:hover{background:#60151b;color:white}
-.small{font-size:14px;color:var(--grey);margin:18px 0}
+.small{font-size:14px;color:var(--grey);margin:var(--s4) 0}
 .skip,.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .skip:focus{left:12px;top:12px;background:var(--sheet);padding:10px;width:auto;height:auto;z-index:9}
 @media(max-width:1040px){
   .wrap{width:88%}.hero{grid-template-columns:49% 51%}.intro p{font-size:clamp(16px,1.95vw,17px);letter-spacing:0}
-  .intro h1{font-size:clamp(57px,6.55vw,68px)}.brand{font-size:25px}.rail{height:70px}.entry{min-height:78px}
+  .intro h1{font-size:clamp(57px,6.55vw,68px)}.brand{font-size:25px}.rail{height:72px}.entry{min-height:76px}
 }
-@media(max-width:825px){
+@media(max-width:840px){
   .hero{grid-template-columns:52% 48%}.intro h1{font-size:55px}.intro p{font-size:16px}.read{font-size:15px}.rail{height:68px}
   figure{margin-left:1%}figcaption{font-size:13px;bottom:0}
 }
-@media(max-width:740px){
-  .wrap{width:89%}.rail{height:65px}.brand{gap:8px;font-size:21px}.seal{width:26px;height:26px;font-size:20px;border-radius:4px}
-  nav{gap:clamp(10px,4vw,24px);font-size:14px}nav a{letter-spacing:.02em}.find{min-width:19px}.find svg{width:19px}
-  .hero{display:flex;flex-direction:column;align-items:flex-start;padding:36px 0 22px}
-  .intro h1{font-size:clamp(50px,13.5vw,68px);margin-bottom:18px}
-  .intro p{font-size:clamp(16px,4.25vw,20px);line-height:1.75}.read{margin-top:17px;gap:10px}
-  figure{width:min(86%,375px);align-self:flex-end;margin:4px 0 0}figcaption{font-size:13px;right:0;bottom:0}
-  .section-head{padding:19px 0 14px}.section-head a{font-size:14px}.section-head a span{font-size:17px}
-  .entry{padding:18px 2px 18px 0;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:4px 14px}
+@media(max-width:720px){
+  .wrap{width:89%}.rail{height:64px}.brand{gap:8px;font-size:21px}.seal{width:26px;height:26px;font-size:20px;border-radius:4px}
+  nav{gap:4px;font-size:14px}nav a{letter-spacing:.02em}
+  .sub{padding-top:var(--s8)}.filters{gap:var(--s4)}.post-head{margin-bottom:var(--s2)}
+  .hero{display:flex;flex-direction:column;align-items:flex-start;padding:var(--s8) 0 var(--s6)}
+  .intro h1{font-size:clamp(50px,13.5vw,68px);margin-bottom:var(--s4)}
+  .intro p{font-size:clamp(16px,4.25vw,20px);line-height:1.75}.read{margin-top:var(--s4);gap:var(--s2)}
+  figure{width:min(84%,360px);align-self:flex-end;margin:4px 0 0}figcaption{font-size:13px;right:0;bottom:0}
+  .section-head{padding:var(--s3) 0 var(--s2)}.section-head a{font-size:14px}.section-head a span{font-size:17px}
+  .entry{padding:var(--s4) 0;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:var(--s1) var(--s3)}
   .entry .kind{width:auto;font-size:13px;grid-column:1}.entry .title{font-size:19px;line-height:1.5;grid-column:1}
   .arrow{grid-column:2;grid-row:1/3;font-size:22px}
-  .prose{font-size:16.5px;line-height:1.9}.prose td,.prose th{padding:8px 4px}
+  .prose{font-size:17px;line-height:1.9}.prose td,.prose th{padding:8px 4px}
   .sub .dek{font-size:16px;margin:16px 0 24px}fieldset label{font-size:16px}
-  footer{margin-top:15px;padding:24px 0 32px}
+  footer{margin-top:16px;padding:24px 0 32px}
 }
 @media(max-width:390px){.intro p{font-size:min(4.18vw,16px)}}
-@media(max-width:365px){.brand{font-size:18px;gap:6px}nav{gap:12px;font-size:13px}.intro p{font-size:min(4.24vw,15px)}.wrap{width:91%}}
+@media(max-width:365px){.brand{font-size:18px;gap:4px}nav{gap:0;font-size:14px}.intro p{font-size:min(4.24vw,15px)}.wrap{width:91%}}
+@media(max-width:319px){.brand>span:last-child{display:none}.brand{width:44px}.filters{gap:8px}.intro p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.rail,footer,.actions,.back,.status,.skip,.small,.filters,.search-bar{display:none!important}.sub{padding:0}.wrap{width:100%}body{background:#fff}.prose{font-size:12pt}fieldset{break-inside:avoid}}
 </style>
@@ -135,7 +144,7 @@ input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none;ma
     <a href="#tools">工具</a>
     <a href="#about">关于</a>
     <a href="#archive" data-search class="find" aria-label="搜索文章" title="搜索文章">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="m15.4 15.4 6 6"/></svg>
+      <svg width="24" height="24" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="m15.4 15.4 6 6"/></svg>
     </a>
   </nav>
 </header>
@@ -153,7 +162,6 @@ input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none;ma
   <div class="rows"><a class="entry" href="#handover" data-tag="医药"><span class="kind">医药</span><span class="title">临床试验更换服务商，未结的数据疑问交给谁？</span><span class="arrow" aria-hidden="true">→</span></a><a class="entry" href="#acceptance" data-tag="合同"><span class="kind">合同</span><span class="title">把「验收合格后付款」放进日历</span><span class="arrow" aria-hidden="true">→</span></a><a class="entry" href="#inbox" data-tag="AI 工具"><span class="kind">AI 工具</span><span class="title">用 AI 比对三版附件，能少翻几次微信？</span><span class="arrow" aria-hidden="true">→</span></a></div>
 </section>
 <section id="archive" class="view sub" data-title="文章">
-  <p class="folio">Writing</p>
   <h1>全部文章</h1>
   <div class="search-bar"><label for="query">搜索</label><input id="query" type="search" placeholder="输入标题或正文关键词" autocomplete="off"></div>
   <div class="filters" aria-label="按主题筛选"><button type="button" aria-pressed="true" data-tag="">全部</button><button type="button" aria-pressed="false" data-tag="医药">医药</button><button type="button" aria-pressed="false" data-tag="合同">合同</button><button type="button" aria-pressed="false" data-tag="AI 工具">AI 工具</button></div>
@@ -162,9 +170,8 @@ input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none;ma
   <span class="sr" aria-live="polite" id="notice"></span>
 </section>
 <section id="tools" class="view sub narrow" data-title="交接清单">
-  <p class="folio">Tools</p>
   <h1>项目交接清单</h1>
-  <p class="dek">适合交接会前逐项核对。勾选代表你已核实该项，导出后仍会保留未完成项。</p>
+  <p class="dek">逐项勾选已核实的内容。导出时保留未完成项。</p>
   <div class="status"><span id="count" aria-live="polite"></span><progress id="meter" max="9" value="0" aria-label="核对进度"></progress></div>
   <form id="checklist">
     <fieldset><legend>01　材料和版本</legend>
@@ -188,7 +195,6 @@ input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none;ma
   <a class="back" href="#handover">阅读相关的模拟交接案例 →</a>
 </section>
 <section id="about" class="view sub narrow" data-title="关于">
-  <p class="folio">About</p>
   <h1>关于我</h1>
   <div class="prose"><p>我是 Madoka，一名有药学背景的律师。这里写我在医药、法律和技术之间遇到的具体问题。</p>
 <p>回头看一份有争议的合同，我常常会停在几个很普通的词上。比如「完成」指把文件发出去，还是对方已经能拿它继续工作？「确认」又是谁在什么场合说了哪句话？</p>
