@@ -45,7 +45,7 @@ main{flex:1;padding-bottom:72px}
 header{border-bottom:1px solid var(--line)}
 .rail,.brand,nav,.rail a,.controls,.controls button,footer,.section-head,.section-head a,.post-head,.post-head a,.back,.read,.actions,.filters{display:flex;align-items:center}
 .rail{height:76px}
-.brand{font-size:23px;font-weight:700;letter-spacing:-1px;margin-right:auto;gap:8px}
+.brand{min-width:44px;font-size:23px;font-weight:700;letter-spacing:-1px;margin-right:auto;gap:8px}
 .mark{width:32px;height:30px;flex:none}
 .mark path{fill:var(--mark)}
 .brand span{color:var(--muted);font-size:15px;font-weight:500;letter-spacing:.02em;border-left:1px solid var(--line);padding-left:16px;margin-left:8px;line-height:18px}
@@ -62,6 +62,7 @@ kbd{font:12px/18px var(--mono);width:18px;border:1px solid var(--line);border-ra
 h1,h2,.title{font-weight:650;letter-spacing:-.025em;line-height:1.42;text-wrap:balance}
 h1{font-size:clamp(30px,3.2vw,40px);line-height:1.32}
 h2{font-size:21px}
+h1 .phrase{display:inline-block;max-width:100%;vertical-align:top}
 .plate{display:block;width:100%;height:auto;border-radius:6px}
 .lead{display:grid;align-items:center;margin:clamp(40px,4.7vw,64px) 0 0}
 .illustrated{grid-template-columns:1.08fr 1fr;gap:clamp(32px,5vw,68px)}
@@ -71,6 +72,7 @@ h2{font-size:21px}
 .sep{color:var(--dim);font-weight:400;opacity:.65}
 .lead h1{font-size:clamp(24px,3.23vw,41px);letter-spacing:-.035em;margin:16px 0}
 .lead p,.dek{font-size:17px;line-height:1.8;color:var(--muted);max-width:29em;text-wrap:pretty}
+.lead p{text-wrap:balance}
 .read,.back{color:var(--blue);gap:8px;font-size:15px;font-weight:550;width:fit-content}
 .read{margin-top:24px}
 .lower{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(40px,7vw,100px);margin-top:clamp(44px,5vw,68px)}
@@ -218,6 +220,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   .brand{font-size:0;gap:0}
   .mark{width:30px;height:28px}
   .lead h1{font-size:7.35vw}
+  .post h1{font-size:7.65vw}
   .entry .plate{width:24%}
   .title{font-size:16px}
   .filters{gap:8px}
@@ -313,7 +316,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </g>
 </svg>
 <div class="lead-text"><div class="byline">医药<span class="sep">/</span>模拟推演</div>
-<h1 id="headline">临床试验更换服务商，<wbr>未结的数据疑问交给谁？</h1><p>新团队能查到编号为 Q-017 的记录，却没有权限跟进。交接单上，签收和接手之间还差哪一步？</p>
+<h1 id="headline"><span class="phrase">临床试验更换服务商，</span><span class="phrase">未结的数据疑问交给谁？</span></h1><p>新团队看得见 Q-017，却没有权限跟进。文件签收了，工作就能接着做吗？</p>
 <span class="read">阅读全文 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
   <div class="lower">
     <section class="more">
@@ -358,7 +361,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </section>
 <section id="tools" class="view sub narrow" data-title="项目交接清单">
   <h1>项目交接清单</h1>
-  <p class="dek">勾选已核实的项目。导出的文件也会列出待办项。</p>
+  <p class="dek">勾选已核实的项目，导出时保留待办项。</p>
   <div class="status"><span id="count" aria-live="polite"></span><progress id="meter" max="9" value="0" aria-label="核对进度"></progress></div>
   <form id="checklist">
     <fieldset id="stage-1" tabindex="-1"><legend>01　材料和版本</legend>
@@ -394,7 +397,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </section>
 <article class="view post sub" id="handover" data-title="临床试验更换服务商，未结的数据疑问交给谁？">
 <div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>医药</div>
-<h1>临床试验更换服务商，未结的数据疑问交给谁？</h1><p class="dek">模拟推演 · 从一条悬而未决的记录，看一份交接清单到底要写到多细。</p><div class="prose"><p>周五下午五点，旧服务商发来一封邮件，说数据已经全部交付。附件里有一张表，其中一行写着「第 12 次访视，检查日期待确认」。周一，接手的人能登录系统，也能看到这一行，却发现自己没有跟进这条疑问的权限。</p>
+<h1><span class="phrase">临床试验更换服务商，</span><span class="phrase">未结的数据疑问交给谁？</span></h1><p class="dek">模拟推演 · 从一条悬而未决的记录，看一份交接清单到底要写到多细。</p><div class="prose"><p>周五下午五点，旧服务商发来一封邮件，说数据已经全部交付。附件里有一张表，其中一行写着「第 12 次访视，检查日期待确认」。周一，接手的人能登录系统，也能看到这一行，却发现自己没有跟进这条疑问的权限。</p>
 <p>这是一个虚构的交接场景。把它写进合同练习，是为了看清「数据已移交」这句话遗漏了什么。</p>
 <h2 id="handover-让接手的人试着做下一步">让接手的人试着做下一步</h2>
 <p>如果只验收文件，双方很容易在周五签字。换一种验收办法，请接手人在约定的测试环境里找出这条记录，查到上一次沟通，再演示下一步由谁发起、反馈由谁核对。权限的问题就会在交接会上暴露。</p>
@@ -416,7 +419,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </div><aside class="toc"><div><h2>本文目录</h2><button type="button" data-section="handover-让接手的人试着做下一步">让接手的人试着做下一步</button><button type="button" data-section="handover-交接单里我会这样写">交接单里，我会这样写</button><button type="button" data-section="handover-最后换一个人再试">最后换一个人再试</button></div></aside></article>
 <article class="view post sub" id="acceptance" data-title="把「验收合格后付款」放进日历">
 <div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>合同</div>
-<h1>把「验收合格后付款」放进日历</h1><p class="dek">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</p><div class="prose"><p>一份虚构的服务合同里写着「验收合格后十日内支付尾款」。读起来很顺。现在给它配一张日历。</p>
+<h1><span class="phrase">把「验收合格后付款」</span><span class="phrase">放进日历</span></h1><p class="dek">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</p><div class="prose"><p>一份虚构的服务合同里写着「验收合格后十日内支付尾款」。读起来很顺。现在给它配一张日历。</p>
 <table>
 <thead>
 <tr>
@@ -454,7 +457,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
 </div><aside class="toc"><div><h2>本文目录</h2><button type="button" data-section="acceptance-先问业务部门一个小问题">先问业务部门一个小问题</button><button type="button" data-section="acceptance-在起草桌上试一次">在起草桌上试一次</button></div></aside></article>
 <article class="view post sub" id="inbox" data-title="用 AI 比对三版附件，能少翻几次微信？">
 <div class="reading"><div class="post-head"><a href="#archive"><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> 全部文章</a><span class="sep">/</span>AI 工具</div>
-<h1>用 AI 比对三版附件，能少翻几次微信？</h1><p class="dek">工作笔记 · 当一份改过三次的附件又回到聊天里，先给它留下来路。</p><div class="prose"><p>项目有自己的文件夹，材料却经常从微信里陆续冒出来。第一次是草稿，第二次叫「最终版」，第三次只补了一句「数字按这个」。到要用的时候，文件搜到了，第三句话却要从头找。</p>
+<h1><span class="phrase">用 AI 比对三版附件，</span><span class="phrase">能少翻几次微信？</span></h1><p class="dek">工作笔记 · 当一份改过三次的附件又回到聊天里，先给它留下来路。</p><div class="prose"><p>项目有自己的文件夹，材料却经常从微信里陆续冒出来。第一次是草稿，第二次叫「最终版」，第三次只补了一句「数字按这个」。到要用的时候，文件搜到了，第三句话却要从头找。</p>
 <p>我想先解决一个小问题。过一星期，打开文件夹，能不能说清手上这份东西为什么值得用？</p>
 <h2 id="inbox-给附件留一行字">给附件留一行字</h2>
 <p>拿一份虚构的预算表试一下。保存附件时，在收件记录里写下这几项。</p>
