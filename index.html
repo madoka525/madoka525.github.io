@@ -75,9 +75,9 @@ main:focus,fieldset:focus,.prose h2:focus{outline:0}
 main{flex:1;padding-bottom:var(--space-16)}
 .icon{width:var(--icon-size);height:var(--icon-size);display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
 .arrow{width:var(--arrow-size);height:var(--arrow-size)}
-main :is(h1,h2,.title,.dek,.summary){line-break:strict;text-autospace:normal}
-:lang(zh):is(h1,h2,h3,p,li,blockquote,.title,.summary,.option-text){text-spacing-trim:trim-start}
-.prose p,.prose li,.summary,.dek,.lead p,fieldset label{text-wrap:pretty}
+main :is(h1,h2,h3,h4,h5,h6,.title,.dek,.summary,.siblings a){line-break:strict;text-autospace:normal}
+:lang(zh):is(h1,h2,h3,h4,h5,h6,p,li,blockquote,.title,.summary,.option-text){text-spacing-trim:trim-start}
+.summary,.dek,.lead p,fieldset label{text-wrap:pretty}
 time{font-variant-numeric:tabular-nums;letter-spacing:.015em;font-weight:400;color:var(--dim);font-size:var(--date-size);line-height:1.5;white-space:nowrap}
 .brand,.mark,svg,code,pre,kbd,time{text-autospace:no-autospace}
 .rail,.brand,nav,.rail a,.controls,.controls button,footer,.section-head,.section-head a,.post-head,.post-head a,.back,.read,.actions,.filters{display:flex;align-items:center}
@@ -102,6 +102,7 @@ kbd{font-weight:500;font-family:inherit;font-size:12px;line-height:20px;padding-
 h1,h2,.title{font-weight:600;letter-spacing:-.018em;line-height:1.42;text-wrap:balance}
 h1{font-size:clamp(30px,3.2vw,40px);line-height:1.32}
 h2{font-size:21px}
+h1 .quote-end{white-space:nowrap}
 h1 .phrase{display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance}
 .plate{display:block;width:100%;height:auto;border-radius:var(--r-md)}
 .lead{display:grid;align-items:center;margin-top:clamp(var(--space-8),5vw,var(--space-16))}
@@ -166,7 +167,11 @@ footer .plain{min-width:var(--target)}
 .plain{color:var(--blue)}
 /* Article type and navigation. The prose rhythm stays relative to the reader’s font size. */
 .narrow,.reading{max-width:var(--measure);min-width:0}
-.post{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(204px,1fr);gap:clamp(40px,5vw,80px);padding-top:var(--reading-start)}
+/* Keep the text column centred. The outline uses the spare margin, never the prose width. */
+main.wrap:has(>.post:not([hidden])){--frame:calc(var(--measure) + 32rem)}
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--measure)) minmax(0,1fr);padding-top:var(--reading-start)}
+.post>.reading{grid-column:2}
+.post>.toc{min-width:0;margin-inline-start:var(--space-8)}
 .post:has(.reading:only-child){max-width:var(--measure);display:block}
 .post-head{flex-wrap:wrap;row-gap:0;column-gap:var(--space-3);margin-bottom:var(--space-4);font-size:14px}
 .post-head a{color:var(--fg)}
@@ -177,11 +182,18 @@ footer .plain{min-width:var(--target)}
   max-width:38em;max-width:38ic;line-break:strict;text-autospace:normal;
   color:var(--body);font-kerning:normal;
 }
+/* Align natural Chinese lines. Never stretch a paragraph ending or an explicit line break. */
+.prose :is(p,li):where(:lang(zh)),.post .dek:lang(zh){
+  text-align:justify;text-align-last:start;text-justify:auto;text-indent:0;
+  line-break:strict;word-break:normal;text-wrap:wrap;orphans:2;widows:2;
+}
+.prose :is(p,li).latin,.post .dek.latin,.prose :is(figure,figcaption,pre,table,th,td) p{ text-align:start }
 .prose p,.prose ul,.prose ol{margin-block:0 1.06em}
-.prose :is(h2,h3,h4){color:var(--fg);margin:2em 0 .56em;scroll-margin-top:var(--space-8);line-height:1.4;text-wrap:balance;letter-spacing:-.012em}
+.prose :is(h2,h3,h4,h5,h6){color:var(--fg);margin:2em 0 .56em;scroll-margin-top:var(--space-8);line-height:1.4;text-wrap:balance;letter-spacing:-.012em}
+.post h1,.prose :is(h2,h3,h4,h5,h6){text-align:start;word-break:normal;overflow-wrap:break-word;break-inside:avoid;break-after:avoid}
 .prose h2{font-size:1.42em}
 .prose h3{font-size:1.15em}
-.prose h4{font-size:1em}
+.prose :is(h4,h5,h6){font-size:1em}
 .prose>:first-child{margin-top:0}
 .prose>:last-child{margin-bottom:0}
 .prose li+li{margin-top:.55em}
@@ -192,10 +204,11 @@ footer .plain{min-width:var(--target)}
 .prose blockquote{margin:1.5em 0;padding-inline-start:1.1em;border-inline-start:var(--track) solid var(--blue);font-size:.96em}
 .prose blockquote p:last-child{margin:0}
 .prose img{max-width:100%;height:auto}
-.prose pre{overflow:auto}
+.prose pre{overflow:auto;max-width:100%;white-space:pre;text-align:start;word-break:normal}
 .prose :not(pre)>code{font-family:var(--mono);font-size:.875em;padding:.12em .36em;border-radius:var(--r-sm);background:var(--soft)}
 .prose :is(pre,code),.term{ text-autospace:no-autospace }
 .term{white-space:nowrap;font-variant-numeric:tabular-nums}
+.prose .term{letter-spacing:normal}
 .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-block:var(--space-6)}
 table{border-collapse:collapse;width:100%;font-size:.93em;line-height:1.6;font-variant-numeric:tabular-nums}
 th,td{min-width:5.5em;padding:var(--space-3) var(--space-4);border-bottom:var(--rule);text-align:left;vertical-align:top}
@@ -299,7 +312,12 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
 @media(max-width:1000px){
   .index .entry{gap:var(--space-4)}
   .lead p{font-size:16px;line-height:1.65}
+  h2{font-size:19px}
+}
+/* Leave room for a usable outline alongside the centred 42.75rem column. */
+@media(max-width:72em){
   .post{display:block;max-width:var(--measure)}
+  .post>.toc{margin-inline-start:0}
   .toc>div{margin-top:var(--space-6);max-height:none}
   @supports selector(dialog:modal) {
     .toc{display:none}
@@ -322,7 +340,6 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   #sheet-title{font-size:17px}
   #chapter-items{padding-inline:calc(var(--panel-pad) - var(--space-2))}
   #chapter-items button{padding:var(--space-3) var(--space-2);font-size:16px;outline-offset:-2px}
-  h2{font-size:19px}
 }
 @media(max-width:800px){
   .lead.illustrated{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--space-8)}
@@ -350,6 +367,8 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   .more .title{order:1;width:100%;font-size:clamp(1.06rem,4.7vw,1.19rem)}
   .more .topics{font-size:13px}
   h1{font-size:clamp(26px,6.9vw,34px)}
+  .post h1 .phrase{display:inline}
+  .post,#chapter-bar,#chapter-sheet{--measure:40.375rem}
   .prose,.dek{font-size:1.0625rem}
   .prose{line-height:1.78;margin-top:var(--space-6)}
   .prose h2{font-size:1.31em;margin:var(--space-8) 0 var(--space-3)}
@@ -409,6 +428,8 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   #palette,#chapter-sheet,#chapter-bar,.siblings,header,footer.wrap,.toc,.actions,.reading-end,.back,.small,.post-head,.status progress,.section-head a,.skip{display:none}
   .wrap{width:100%}
   .sub{padding:0;max-width:none}
+  .post{display:block}
+  .reading{margin-inline:auto}
   .prose{font-size:12pt}
   .table-wrap{overflow:visible}
   table{table-layout:fixed}
@@ -558,7 +579,7 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
 </section>
 <article class="view post sub" id="please-confirm" data-title="写下「请贵公司确认是否接受」时，我在等什么回答？">
 <div class="reading"><div class="post-head"><a href="#archive" data-return><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> <span>全部文章</span></a><span class="sep" aria-hidden="true">/</span>成长<span class="sep" aria-hidden="true">/</span><time datetime="2026-12-28">2026.12.28</time></div>
-<h1>写下「请贵公司确认是否接受」时，我在等什么回答？</h1><p class="dek">执业随笔 · 回看这两年写过的合同审查意见。</p><div class="prose"><p>最近在整理过去两年的工作材料，翻到了不少自己以前写过的合同审查意见，其中有一句话出现的频率相当高，「请贵公司确认是否接受」。至于最初是怎么学会写这句话的，倒也没有什么特别的原因，刚开始工作的时候不知道怎么写合同审查意见，看同事的模板里面是这么写的，自己也就跟着这么写了。</p>
+<h1><span class="phrase">写下「请贵公司确认是否<span class="quote-end">接受」</span>时，</span><span class="phrase">我在等什么回答？</span></h1><p class="dek">执业随笔 · 回看这两年写过的合同审查意见。</p><div class="prose"><p>最近在整理过去两年的工作材料，翻到了不少自己以前写过的合同审查意见，其中有一句话出现的频率相当高，「请贵公司确认是否接受」。至于最初是怎么学会写这句话的，倒也没有什么特别的原因，刚开始工作的时候不知道怎么写合同审查意见，看同事的模板里面是这么写的，自己也就跟着这么写了。</p>
 <p>刚进律所的时候，我对律师这份工作的理解其实很简单，也没有什么特别宏大的想法，比如以后能够帮客户解决什么样的问题，自己的专业能力要达到什么样的水平，或者希望通过这份职业获得些什么。当时想的就是赶紧上手工作，能有自己的一技之长。</p>
 <p>最开始接触合同审查的时候，虽然有其他同事的合同审查意见可以参考，但拿到一份合同具体应该从哪里看起，哪些地方需要修改，还是不太清楚。后来找了一本讲合同审查的书，按照书里面介绍的方法，先通读整份合同，看看合同大致分为几个部分，是否符合《民法典》关于合同的一些基本要求。</p>
 <p>当然，这个习惯后来也没有一直保持下去，一方面是因为工作忙起来之后没有那么多时间，另一方面也是因为平时接触的很多合同本身就是模板合同，很少存在基本条款缺失之类的问题，后来大部分合同拿到手之后就直接开始改了。</p>
@@ -617,7 +638,7 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
 </div><aside class="toc" aria-label="本文目录"><div><h2>本文目录</h2><button type="button" data-section="handover">文章开头</button><button type="button" data-section="handover-让接手的人试着做下一步">让接手的人试着做下一步</button><button type="button" data-section="handover-交接单里我会这样写">交接单里，我会这样写</button><button type="button" data-section="handover-最后换一个人再试">最后换一个人再试</button></div></aside></article>
 <article class="view post sub" id="acceptance" data-title="把「验收合格后付款」放进日历">
 <div class="reading"><div class="post-head"><a href="#archive" data-return><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg> <span>全部文章</span></a><span class="sep" aria-hidden="true">/</span>专业<span class="sep" aria-hidden="true">/</span><time datetime="2026-12-27">2026.12.27</time></div>
-<h1><span class="phrase">把「验收合格后付款」</span><span class="phrase">放进日历</span></h1><p class="dek">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</p><div class="prose"><p>一份虚构的服务合同里写着「验收合格后十日内支付尾款」。读起来很顺。现在给它配一张日历。</p>
+<h1><span class="phrase">把「验收合格后<span class="quote-end">付款」</span></span><span class="phrase">放进日历</span></h1><p class="dek">合同练习 · 只用三个日期，试着找出两个人对同一笔款项的不同理解。</p><div class="prose"><p>一份虚构的服务合同里写着「验收合格后十日内支付尾款」。读起来很顺。现在给它配一张日历。</p>
 <div class="table-wrap" role="region" aria-label="文章表格" tabindex="0"><table>
 <thead>
 <tr>
@@ -1064,7 +1085,7 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   }
   window.addEventListener('scroll',queueOutline,{passive:true});
   window.addEventListener('resize',() => {
-    if (sheet.open && window.innerWidth>1000) sheet.close();
+    if (sheet.open && !$('chapters').getClientRects().length) sheet.close();
     chosen = null;
     currentSection = null;
     queueOutline();
