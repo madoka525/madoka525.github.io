@@ -102,7 +102,7 @@ kbd{font-weight:500;font-family:inherit;font-size:12px;line-height:20px;padding-
 h1,h2,.title{font-weight:600;letter-spacing:-.018em;line-height:1.42;text-wrap:balance}
 h1{font-size:clamp(30px,3.2vw,40px);line-height:1.32}
 h2{font-size:21px}
-h1 .quote-end{white-space:nowrap}
+h1 .quote-end,.heading-word{white-space:nowrap}
 h1 .phrase{display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance}
 .plate{display:block;width:100%;height:auto;border-radius:var(--r-md)}
 .lead{display:grid;align-items:center;margin-top:clamp(var(--space-8),5vw,var(--space-16))}
@@ -367,7 +367,6 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   .more .title{order:1;width:100%;font-size:clamp(1.06rem,4.7vw,1.19rem)}
   .more .topics{font-size:13px}
   h1{font-size:clamp(26px,6.9vw,34px)}
-  .post h1 .phrase{display:inline}
   .post,#chapter-bar,#chapter-sheet{--measure:40.375rem}
   .prose,.dek{font-size:1.0625rem}
   .prose{line-height:1.78;margin-top:var(--space-6)}
@@ -385,6 +384,9 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   .archive-nav{margin-top:var(--space-3)}
   .summary{font-size:14px}
   footer{min-height:68px}
+}
+@media(max-width:600px){
+  .post h1 .phrase{display:inline}
 }
 @media(max-width:425px){
   nav{gap:0}
@@ -731,6 +733,33 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   const siteTitle = document.title;
   const search = $('query');
   const filters = Array.from(document.querySelectorAll('.filters button'));
+  // A short Chinese word in a heading should survive a line break as one unit.
+  // Do not change the article text, links, copied punctuation or the reading measure.
+  function groupHeadingWords() {
+    if (!window.Intl?.Segmenter) return;
+    const words = new Intl.Segmenter('zh-CN', {granularity:'word'});
+    for (const title of document.querySelectorAll('.post :is(h1,h2,h3,h4,h5,h6):not(.toc h2)')) {
+      const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      for (const node of nodes) {
+        if (node.parentElement.closest('.term,.quote-end,code,kbd,svg')) continue;
+        const parts = [];
+        for (const {segment} of words.segment(node.data)) {
+          if (!/^[\u3400-\u9fff]{2,4}$/.test(segment)) {
+            parts.push(segment);
+            continue;
+          }
+          const word = document.createElement('span');
+          word.className = 'heading-word';
+          word.textContent = segment;
+          parts.push(word);
+        }
+        if (parts.some(part=>typeof part !== 'string')) node.replaceWith(...parts);
+      }
+    }
+  }
+  groupHeadingWords();
   const rows = Array.from($('results').querySelectorAll('.entry')).map(link => {
     const article = $(link.hash.slice(1));
     const topics = link.dataset.topics.split(' ').filter(Boolean);
