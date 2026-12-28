@@ -75,7 +75,8 @@ h1 .phrase{display:inline-block;max-width:100%;vertical-align:top;text-wrap:bala
 .sep{color:var(--dim);font-weight:400;opacity:.65}
 .lead h1{font-size:clamp(24px,3.28vw,42px);letter-spacing:-.025em;line-height:1.28;margin:16px 0}
 .lead p,.dek{font-size:17px;line-height:1.8;color:var(--muted);max-width:29em;text-wrap:pretty}
-.lead p{text-wrap:balance;max-width:24em}
+.lead p{max-width:24em}
+.lead .sentence{display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
 .read,.back{color:var(--blue);gap:8px;font-size:15px;font-weight:550;width:fit-content}
 .read{margin-top:24px}
 .lower{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(40px,7vw,100px);margin-top:clamp(44px,5vw,68px)}
@@ -101,6 +102,7 @@ h1 .phrase{display:inline-block;max-width:100%;vertical-align:top;text-wrap:bala
 .num,.progress-text{color:var(--dim);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
 .progress-text{margin-left:auto}
 footer{justify-content:space-between;min-height:76px;color:var(--dim)}
+footer a{display:inline-flex;align-items:center}
 .sub{padding-top:clamp(32px,4vw,56px);margin-inline:auto}
 .index{max-width:800px;position:relative}
 .archive-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -118,8 +120,8 @@ footer{justify-content:space-between;min-height:76px;color:var(--dim)}
 .index .arrow{color:var(--dim)}
 .index .title{font-size:22px}
 .summary{display:block;font-size:15px;line-height:1.7;color:var(--muted)}
-#empty{margin-top:32px;color:var(--muted)}
-#empty .plain{margin-left:6px}
+#empty{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;margin-top:32px;color:var(--muted)}
+#empty .plain{flex:none}
 .kind .topics{color:var(--muted);font-weight:500}
 .kind time{font-variant-numeric:tabular-nums;white-space:nowrap}
 .kind,.byline,.title,.summary,.post-tags a,h1{overflow-wrap:anywhere}
@@ -306,6 +308,7 @@ input[type=checkbox]{appearance:auto;flex-shrink:0;width:19px;height:19px;accent
   .brand{font-size:18px;gap:0}
   .mark{display:none}
   .lead h1{font-size:7.35vw}
+  .lead p{font-size:15px}
   .post h1{font-size:7.65vw}
   .entry .plate{width:24%}
   .title{font-size:16px}
@@ -332,8 +335,8 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
 #choices:empty{display:none}
 .option{gap:12px;min-height:48px;padding:10px 12px;cursor:pointer;border-radius:8px}
 .option-kind{font-size:13px;color:var(--dim);width:32px;flex:none;white-space:nowrap}
-.option-text{min-width:0;font-size:15px;line-height:1.55;font-weight:500;overflow-wrap:anywhere}
-.option-text small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:4px;color:var(--muted);font-size:14px;font-weight:400;overflow:hidden}
+.option-text{min-width:0;font-size:15px;line-height:1.55;font-weight:500;overflow-wrap:anywhere;text-wrap:balance}
+.option-text small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:4px;color:var(--muted);font-size:14px;font-weight:400;overflow:hidden;text-wrap:wrap}
 .option-text mark{background:transparent;color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .option[aria-selected=true]{background:var(--mat);color:var(--blue)}
 .option[aria-selected=true] .option-kind{color:inherit}
@@ -450,7 +453,7 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
 </g>
 </svg>
 <div class="lead-text"><div class="byline">专业<span class="sep" aria-hidden="true">·</span>模拟推演<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-27">2026.12.27</time></div>
-<h1 id="headline"><span class="phrase">临床试验更换服务商，</span><span class="phrase">未结的数据疑问交给谁？</span></h1><p>新团队看得见 <span class="term">Q-017</span>，却没有权限跟进。文件签收了，工作就能接着做吗？</p>
+<h1 id="headline"><span class="phrase">临床试验更换服务商，</span><span class="phrase">未结的数据疑问交给谁？</span></h1><p><span class="sentence">新团队看得见 <span class="term">Q-017</span>，却没有权限跟进。</span><span class="sentence">文件签收了，工作就能接着做吗？</span></p>
 <span class="read">阅读全文 <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></span></div></a>
   <div class="lower">
     <section class="more">
@@ -647,10 +650,12 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
   const rows = Array.from($('results').querySelectorAll('.entry')).map(link => {
     const article = $(link.hash.slice(1));
     const topics = link.dataset.topics.split(' ').filter(Boolean);
-    const tags = JSON.parse(link.dataset.labels).map(s => s.toLocaleLowerCase());
-    const body = article.querySelector('.prose').textContent.replace(/\s+/g,' ').trim();
+    const labels = JSON.parse(link.dataset.labels);
+    const tags = labels.map(s => s.toLocaleLowerCase());
+    const lines = article.querySelector('.prose').textContent.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const body = lines.join(' ').replace(/\s+/g,' ');
     const term = [link.textContent, body, ...tags].join(' ').toLocaleLowerCase();
-    return {link, topics, tags, term, body, id:article.id, title:article.dataset.title};
+    return {link, topics, tags, labels, term, lines, id:article.id, title:article.dataset.title};
   });
   function match(row,value,terms) {
     return value.startsWith('#') && value.length > 1
@@ -819,13 +824,15 @@ dialog::backdrop{background:rgb(10 17 34 / .33)}
       list.append(el);
     }
     for (const row of matches.slice(0, value ? 12 : 4)) {
-      const body = row.body.toLocaleLowerCase(), title = row.title.toLocaleLowerCase();
-      const hit = terms.find(t => t && !title.includes(t) && body.includes(t));
-      const pos = hit ? body.indexOf(hit) : -1;
+      const title = row.title.toLocaleLowerCase();
+      const inText = terms.filter(t => t && !title.includes(t));
+      const line = row.lines.find(s => inText.some(t => s.toLocaleLowerCase().includes(t))) || '';
+      const hit = inText.find(t => line.toLocaleLowerCase().includes(t));
+      const pos = hit ? line.toLocaleLowerCase().indexOf(hit) : -1;
       const end = hit ? pos + hit.length + 25 : 0;
       const context = hit
-        ? (pos>6 ? '…' : '') + row.body.slice(Math.max(0,pos-6),end) + (row.body.length>end ? '…' : '')
-        : value && row.tags.some(t => terms.some(q => ('#'+t).includes(q))) ? row.tags.map(t => '#'+t).join('  ') : '';
+        ? (pos>6 ? '…' : '') + line.slice(Math.max(0,pos-6),end) + (line.length>end ? '…' : '')
+        : value && row.tags.some(t => terms.some(q => ('#'+t).includes(q))) ? row.labels.map(t => '#'+t).join('  ') : '';
       add(row.id, row.title, row.topics[0] || '文章', context);
     }
     if (value && matches.length>12) add('archive','全部匹配文章（' + matches.length + ' 篇）','更多','');
